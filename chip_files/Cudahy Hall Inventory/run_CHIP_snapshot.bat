@@ -1,0 +1,1 @@
+"C:\Program Files\Microsoft SQL Server Management Studio 22\Release\Common7\IDE\CommonExtensions\Microsoft\SSIS\170\Binn\DTExec.exe" /File "C:\Users\2104peterso\OneDrive - Marquette University\Cudahy Hall Inventory\CHIP_backup.dtsx"

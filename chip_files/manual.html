@@ -1,0 +1,226 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=DM+Sans:wght@400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg-1, #f5f3ef);
+    color: var(--text-color, #2c2c2c);
+    padding: 2rem;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--text-color, #1a1a1a);
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+    color: var(--text-color-dim, #777);
+    margin-bottom: 2rem;
+  }
+
+  details {
+    border-left: 3px solid var(--border-color, #d4cfc7);
+    margin-bottom: 0.5rem;
+    transition: border-color 0.2s;
+  }
+
+  details[open] {
+    border-left-color: var(--accent-color, #FFCC00);
+  }
+
+  summary {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 0.8rem 1rem;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    user-select: none;
+    border-radius: 4px;
+    transition: background 0.15s;
+  }
+
+  summary:hover {
+    background: var(--bg-2, rgba(0,0,0,0.04));
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary::before {
+    content: '▸';
+    font-size: 0.85rem;
+    color: var(--text-color-dim, #999);
+    transition: transform 0.2s ease;
+    display: inline-block;
+    width: 1rem;
+    flex-shrink: 0;
+  }
+
+  details[open] > summary::before {
+    transform: rotate(90deg);
+    color: var(--accent-color, #FFCC00);
+  }
+
+  .section-content {
+    padding: 0.4rem 1rem 1.2rem 2.6rem;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--text-color, #444);
+    animation: fadeIn 0.2s ease;
+  }
+
+  .section-content p { margin-bottom: 0.6rem; }
+  .section-content p:last-child { margin-bottom: 0; }
+
+  /* Nested sections */
+  details details {
+    border-left-color: var(--border-color-dim, #e4e0da);
+    margin-top: 0.4rem;
+  }
+  details details[open] {
+    border-left-color: var(--accent-color, #FFCC00);
+  }
+  details details summary {
+    font-size: 0.95rem;
+    padding: 0.5rem 0.8rem;
+  }
+  details details .section-content {
+    padding-left: 2.4rem;
+    font-size: 0.88rem;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .controls {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .controls button {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--border-color, #ccc);
+    background: transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--text-color-dim, #666);
+    transition: all 0.15s;
+  }
+
+  .controls button:hover {
+    background: var(--accent-color, #FFCC00);
+    color: #fff;
+    border-color: var(--accent-color, #FFCC00);
+  }
+</style>
+
+<div class="container">
+  <h1>CHIP User Guide</h1>
+  <p class="subtitle">Click any section to expand or collapse it</p>
+
+  <div class="controls">
+    <button id="expand-btn">Expand All</button>
+    <button id="collapse-btn">Collapse All</button>
+  </div>
+
+  <details open>
+    <summary>Setup</summary>
+    <div class="section-content">
+      <p>Welcome to the project. This section covers everything you need to set up your environment and begin contributing.</p>
+      <p>Make sure you have the latest version of the tools installed before proceeding to the next sections.</p>
+
+      <details>
+        <summary>Installation</summary>
+        <div class="section-content">
+          <p>You'll need Node.js 18+, Git, and a code editor. We recommend VS Code with our recommended extensions pack.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Gaining Admin Access</summary>
+        <div class="section-content">
+          <p>Clone the repository, run <code>npm install</code>, then <code>npm run dev</code> to start the development server on port 3000.</p>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <details>
+    <summary>Managing Database</summary>
+    <div class="section-content">
+      <p>The project follows a modular architecture with clear separation of concerns. Each feature lives in its own directory with co-located tests, styles, and utilities.</p>
+      <p>Data flows unidirectionally from the state store through the component tree.</p>
+    </div>
+
+      <details>
+        <summary>Adding Devices to Database</summary>
+        <div class="section-content">
+          <p>We use Prettier for formatting and ESLint for linting. Run <code>npm run lint</code> before committing to catch any issues early.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Removing Devices from Database</summary>
+        <div class="section-content">
+          <p>We use Prettier for formatting and ESLint for linting. Run <code>npm run lint</code> before committing to catch any issues early.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Editing Device</summary>
+        <div class="section-content">
+          <p>We use Prettier for formatting and ESLint for linting. Run <code>npm run lint</code> before committing to catch any issues early.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Exporting data</summary>
+        <div class="section-content">
+          <p>We use Prettier for formatting and ESLint for linting. Run <code>npm run lint</code> before committing to catch any issues early.</p>
+        </div>
+      </details>
+  </details>
+
+  <details>
+    <summary>Analytics</summary>
+    <div class="section-content">
+      <p>We welcome contributions from everyone. Please read through these guidelines before submitting a pull request.</p>
+
+      <details>
+        <summary>Visualizing Data</summary>
+        <div class="section-content">
+          <p>We use Prettier for formatting and ESLint for linting. Run <code>npm run lint</code> before committing to catch any issues early.</p>
+        </div>
+      </details>
+
+    </div>
+  </details>
+
+<!-- Add this script at the very end of your HTML, after the closing </div> -->
+<script>
+  document.getElementById('expand-btn').addEventListener('click', function() {
+    document.querySelectorAll('details').forEach(function(d) { d.open = true; });
+  });
+  document.getElementById('collapse-btn').addEventListener('click', function() {
+    document.querySelectorAll('details').forEach(function(d) { d.open = false; });
+  });
+</script>

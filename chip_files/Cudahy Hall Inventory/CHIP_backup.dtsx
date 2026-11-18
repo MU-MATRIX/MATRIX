@@ -1,0 +1,1188 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="3/24/2026 2:45:42 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="OWENSLAPTOP"
+  DTS:CreatorName="MARQNET\2104peterso"
+  DTS:DTSID="{A65606CC-EF59-4D78-9A27-F8EFC9061D10}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="42"
+  DTS:VersionGUID="{42A6EAA0-0DBA-4815-93E7-09DB4D79F074}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[SnapshotTempFile]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{53550CDB-BC6B-4BE2-92E9-36B455FA370F}"
+      DTS:ObjectName="SnapshotTempFile">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\2104peterso\OneDrive - Marquette University\Cudahy Hall Inventory\temp_snapshot.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="product"
+              DTS:DTSID="{6F195E02-4FE0-49E5-A3F7-CBAD8D497F81}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="asset_tag"
+              DTS:DTSID="{DE423E84-701F-44EE-AE3A-65A4F2E4A02F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="asset_type"
+              DTS:DTSID="{B84A179C-EAE9-405E-9E18-2EE2CD232494}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="loc"
+              DTS:DTSID="{D450FD4A-0F17-40B9-BB18-4BC16F1166D8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="orig_display_name"
+              DTS:DTSID="{633AC168-FF84-46D5-9EE6-D7DDAFE914C3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="assigned_display_name"
+              DTS:DTSID="{F1F0878E-FBFF-4FCC-85A3-B874B394E5A2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="identifier"
+              DTS:DTSID="{7FF37093-E716-4AB9-919D-1A581331A9D2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="fund_source"
+              DTS:DTSID="{A5C823C3-1245-454F-BE32-B5E832FF6645}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="10"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="received_date"
+              DTS:DTSID="{1478A79D-EF61-4F33-82F3-BC047EE0158A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="expected_replace_fiscal_year"
+              DTS:DTSID="{EF85A6D4-6170-45B2-A59A-7BF8F322EFB1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="used_by"
+              DTS:DTSID="{C6BD03E8-EB79-428C-B82C-DC1412B45FCE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="department"
+              DTS:DTSID="{7FFF5010-1624-4480-BDD1-A8E83336DA05}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="custodian"
+              DTS:DTSID="{CCE2CABC-5859-46E1-A56E-C4607FA901EF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="status"
+              DTS:DTSID="{2271C0A5-71B1-464C-BA6C-30804FDCC7CA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="serial_num"
+              DTS:DTSID="{C9C4DAF7-E984-4818-80B6-9B6CD3D058A4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="vendor"
+              DTS:DTSID="{B427648F-9F88-4B79-A7F2-4B70E70219FA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="price"
+              DTS:DTSID="{F504CD82-5AEE-451F-B051-FB0CB258909E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="serial_padded"
+              DTS:DTSID="{18F76B0E-B416-4F2C-8B05-DEB3DB6374FB}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[TodayFileName]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{C2D0CBDF-F0BA-444A-857D-99E5EA03061C}"
+      DTS:ObjectName="TodayFileName">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:FileUsageType="3"
+          DTS:ConnectionString="TodayFileName" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[v-pwrappsqlstg]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{BDE17DA8-382E-4550-AFAC-D1A5B91810F2}"
+      DTS:ObjectName="v-pwrappsqlstg">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=v-pwrappsqlstg;Provider=MSDAOSP.1;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[v-pwrappsqlstg.compsci.chip]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{627D726A-C431-4875-B5F4-DA3B01EC021B}"
+      DTS:ObjectName="v-pwrappsqlstg.compsci.chip">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=v-pwrappsqlstg;User ID=chip;Initial Catalog=compsci;Provider=SQLOLEDB.1;Persist Security Info=True;Application Name=SSIS-Package-{627D726A-C431-4875-B5F4-DA3B01EC021B}v-pwrappsqlstg.compsci.chip;Auto Translate=False;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAoW3kgCcEYkGvnfnxH5RHkQAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAACyHRHNRVvluFMKGJJLGyOT/h4Q+ODHZQoDKPL8lWsQ0QAAAAAOgAAAAAIAACAAAAB7mcdbnR4u7kDt5pPKzHfsbEc25VBNLH63mzt6e62/fyAAAABLTEhfybBK4F3ZtrIz9GCNdLL9MLJMxLqteXW9QobogUAAAACcpXQJF9evVRh0Ntb/ZHl0ZirjUhKgRCqjDeI2FCNmCtb6GjKr0jTEDiEV5Oh23csd4eA2q1R6MHxnxw5V9P0w</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E12E8648-C018-44A7-BB5C-882FEF7B408F}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="CurrentFile">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9078A105-DE1F-468D-ABF0-CAAA7B80B9EB}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ExportFolder">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\Users\2104peterso\OneDrive - Marquette University\Cudahy Hall Inventory\CHIP_snapshots\</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{86DAC69B-EFC5-4E85-8794-43032F982209}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="FileCount">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B867CA7C-78FC-42F0-BB17-DC1EDA475CDC}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="TempFile">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\Users\2104peterso\OneDrive - Marquette University\Cudahy Hall Inventory\CHIP_snapshots\temp_snapshot.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{2BC9D0D2-B121-4483-9409-93CBFF7C379B}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::ExportFolder]&#xA;+(DT_WSTR,4) YEAR(GETDATE())&#xA;+ RIGHT(&quot;0&quot; + (DT_WSTR,2) MONTH(GETDATE()), 2)&#xA;+ RIGHT(&quot;0&quot; + (DT_WSTR,2) DAY(GETDATE()), 2)&#xA;+ &quot;_snapshot.csv&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="TodayFileName">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\Users\2104peterso\OneDrive - Marquette University\Cudahy Hall Inventory\CHIP_snapshots\20260327_snapshot.csv</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Delete TempSnapshot"
+      DTS:CreationName="Microsoft.FileSystemTask"
+      DTS:Description="File System Task"
+      DTS:DTSID="{6B39ED47-AF2C-4D29-B73C-C707FFC1AE6D}"
+      DTS:ExecutableType="Microsoft.FileSystemTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Delete TempSnapshot"
+      DTS:TaskContact="File System Task;Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <FileSystemData
+          TaskOperationType="DeleteFile"
+          TaskSourcePath="{53550CDB-BC6B-4BE2-92E9-36B455FA370F}" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Extract chipDevices"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{38F02C81-D21C-4984-A7A4-0221267AE7E1}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extract chipDevices"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Extract chipDevices\Flat File Destination"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Destination"
+              localeId="1033"
+              name="Flat File Destination"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the data will overwrite or append to the destination file."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the text to write to the destination file before any data is written."
+                  expressionType="Notify"
+                  name="Header" />
+                <property
+                  dataType="System.Boolean"
+                  description="When text qualifier is enabled, specifies whether the text qualifier in the data written to the destination file will be escaped or not."
+                  name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extract chipDevices\Flat File Destination.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[SnapshotTempFile]"
+                  connectionManagerRefId="Package.ConnectionManagers[SnapshotTempFile]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input]"
+                  hasSideEffects="true"
+                  name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].Columns[product]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="product"
+                      externalMetadataColumnId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[product]"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[product]" />
+                    <inputColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].Columns[asset_tag]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="asset_tag"
+                      externalMetadataColumnId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[asset_tag]"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[asset_tag]" />
+                    <inputColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].Columns[asset_type]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="asset_type"
+                      externalMetadataColumnId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[asset_type]"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[asset_type]" />
+                    <inputColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].Columns[loc]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="loc"
+                      externalMetadataColumnId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[loc]"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[loc]" />
+                    <inputColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].Columns[orig_display_name]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="orig_display_name"
+                      externalMetadataColumnId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[orig_display_name]"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[orig_display_name]" />
+                    <inputColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].Columns[assigned_display_name]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="assigned_display_name"
+                      externalMetadataColumnId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[assigned_display_name]"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[assigned_display_name]" />
+                    <inputColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].Columns[identifier]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="identifier"
+                      externalMetadataColumnId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[identifier]"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[identifier]" />
+                    <inputColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].Columns[fund_source]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="fund_source"
+                      externalMetadataColumnId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[fund_source]"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[fund_source]" />
+                    <inputColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].Columns[received_date]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="received_date"
+                      externalMetadataColumnId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[received_date]"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[received_date]" />
+                    <inputColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].Columns[expected_replace_fiscal_year]"
+                      cachedDataType="i4"
+                      cachedName="expected_replace_fiscal_year"
+                      externalMetadataColumnId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[expected_replace_fiscal_year]"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[expected_replace_fiscal_year]" />
+                    <inputColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].Columns[used_by]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="used_by"
+                      externalMetadataColumnId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[used_by]"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[used_by]" />
+                    <inputColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].Columns[department]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="department"
+                      externalMetadataColumnId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[department]"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[department]" />
+                    <inputColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].Columns[custodian]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="custodian"
+                      externalMetadataColumnId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[custodian]"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[custodian]" />
+                    <inputColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].Columns[status]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="status"
+                      externalMetadataColumnId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[status]"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[status]" />
+                    <inputColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].Columns[serial_num]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="serial_num"
+                      externalMetadataColumnId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[serial_num]"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[serial_num]" />
+                    <inputColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].Columns[vendor]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="vendor"
+                      externalMetadataColumnId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[vendor]"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[vendor]" />
+                    <inputColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].Columns[price]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="price"
+                      externalMetadataColumnId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[price]"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[price]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[product]"
+                      dataType="wstr"
+                      length="255"
+                      name="product" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[asset_tag]"
+                      dataType="wstr"
+                      length="255"
+                      name="asset_tag" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[asset_type]"
+                      dataType="wstr"
+                      length="255"
+                      name="asset_type" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[loc]"
+                      dataType="wstr"
+                      length="255"
+                      name="loc" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[orig_display_name]"
+                      dataType="wstr"
+                      length="255"
+                      name="orig_display_name" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[assigned_display_name]"
+                      dataType="wstr"
+                      length="255"
+                      name="assigned_display_name" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[identifier]"
+                      dataType="wstr"
+                      length="255"
+                      name="identifier" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[fund_source]"
+                      dataType="wstr"
+                      length="255"
+                      name="fund_source" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[received_date]"
+                      dataType="wstr"
+                      length="10"
+                      name="received_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[expected_replace_fiscal_year]"
+                      dataType="i4"
+                      name="expected_replace_fiscal_year" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[used_by]"
+                      dataType="wstr"
+                      length="255"
+                      name="used_by" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[department]"
+                      dataType="wstr"
+                      length="255"
+                      name="department" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[custodian]"
+                      dataType="wstr"
+                      length="255"
+                      name="custodian" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[status]"
+                      dataType="wstr"
+                      length="255"
+                      name="status" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[serial_num]"
+                      dataType="wstr"
+                      length="255"
+                      name="serial_num" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[vendor]"
+                      dataType="wstr"
+                      length="255"
+                      name="vendor" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[price]"
+                      dataType="wstr"
+                      length="255"
+                      name="price" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[serial_padded]"
+                      dataType="wstr"
+                      length="50"
+                      name="serial_padded" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component
+              refId="Package\Extract chipDevices\SRC chipdev"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC chipdev"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[chip].[chipWithKey]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT chip.chipWithKey.*
+FROM     chip.chipWithKey</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extract chipDevices\SRC chipdev.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[v-pwrappsqlstg.compsci.chip]"
+                  connectionManagerRefId="Package.ConnectionManagers[v-pwrappsqlstg.compsci.chip]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[product]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[product]"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[product]"
+                      name="product"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[asset_tag]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[asset_tag]"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[asset_tag]"
+                      name="asset_tag"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[asset_type]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[asset_type]"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[asset_type]"
+                      name="asset_type"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[loc]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[loc]"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[loc]"
+                      name="loc"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[orig_display_name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[orig_display_name]"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[orig_display_name]"
+                      name="orig_display_name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[assigned_display_name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[assigned_display_name]"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[assigned_display_name]"
+                      name="assigned_display_name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[identifier]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[identifier]"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[identifier]"
+                      name="identifier"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[fund_source]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[fund_source]"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[fund_source]"
+                      name="fund_source"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[received_date]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[received_date]"
+                      length="10"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[received_date]"
+                      name="received_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[expected_replace_fiscal_year]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[expected_replace_fiscal_year]"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[expected_replace_fiscal_year]"
+                      name="expected_replace_fiscal_year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[used_by]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[used_by]"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[used_by]"
+                      name="used_by"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[department]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[department]"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[department]"
+                      name="department"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[custodian]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[custodian]"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[custodian]"
+                      name="custodian"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[status]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[status]"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[status]"
+                      name="status"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[serial_num]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[serial_num]"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[serial_num]"
+                      name="serial_num"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[vendor]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[vendor]"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[vendor]"
+                      name="vendor"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[price]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[price]"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].Columns[price]"
+                      name="price"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[serial_num]"
+                      dataType="wstr"
+                      length="255"
+                      name="serial_num" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[price]"
+                      dataType="wstr"
+                      length="255"
+                      name="price" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[product]"
+                      dataType="wstr"
+                      length="255"
+                      name="product" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[asset_tag]"
+                      dataType="wstr"
+                      length="255"
+                      name="asset_tag" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[asset_type]"
+                      dataType="wstr"
+                      length="255"
+                      name="asset_type" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[loc]"
+                      dataType="wstr"
+                      length="255"
+                      name="loc" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[orig_display_name]"
+                      dataType="wstr"
+                      length="255"
+                      name="orig_display_name" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[assigned_display_name]"
+                      dataType="wstr"
+                      length="255"
+                      name="assigned_display_name" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[identifier]"
+                      dataType="wstr"
+                      length="255"
+                      name="identifier" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[fund_source]"
+                      dataType="wstr"
+                      length="255"
+                      name="fund_source" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[received_date]"
+                      dataType="wstr"
+                      length="10"
+                      name="received_date" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[expected_replace_fiscal_year]"
+                      dataType="i4"
+                      name="expected_replace_fiscal_year" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[used_by]"
+                      dataType="wstr"
+                      length="255"
+                      name="used_by" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[department]"
+                      dataType="wstr"
+                      length="255"
+                      name="department" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[custodian]"
+                      dataType="wstr"
+                      length="255"
+                      name="custodian" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[status]"
+                      dataType="wstr"
+                      length="255"
+                      name="status" />
+                    <externalMetadataColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output].ExternalColumns[vendor]"
+                      dataType="wstr"
+                      length="255"
+                      name="vendor" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[vendor]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[vendor]"
+                      name="vendor" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[product]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[product]"
+                      name="product" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[asset_tag]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[asset_tag]"
+                      name="asset_tag" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[asset_type]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[asset_type]"
+                      name="asset_type" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[loc]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[loc]"
+                      name="loc" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[orig_display_name]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[orig_display_name]"
+                      name="orig_display_name" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[assigned_display_name]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[assigned_display_name]"
+                      name="assigned_display_name" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[identifier]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[identifier]"
+                      name="identifier" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[fund_source]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[fund_source]"
+                      name="fund_source" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[received_date]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[received_date]"
+                      name="received_date" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[expected_replace_fiscal_year]"
+                      dataType="i4"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[expected_replace_fiscal_year]"
+                      name="expected_replace_fiscal_year" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[used_by]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[used_by]"
+                      name="used_by" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[department]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[department]"
+                      name="department" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[custodian]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[custodian]"
+                      name="custodian" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[status]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[status]"
+                      name="status" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[serial_num]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[serial_num]"
+                      name="serial_num" />
+                    <outputColumn
+                      refId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[price]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Error Output].Columns[price]"
+                      name="price" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Extract chipDevices.Paths[OLE DB Source Output]"
+              endId="Package\Extract chipDevices\Flat File Destination.Inputs[Flat File Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Extract chipDevices\SRC chipdev.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Rename TempSnapshot"
+      DTS:CreationName="Microsoft.FileSystemTask"
+      DTS:Description="File System Task"
+      DTS:DTSID="{B434A04C-A68B-4BC9-B983-B059115429EA}"
+      DTS:ExecutableType="Microsoft.FileSystemTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Rename TempSnapshot"
+      DTS:TaskContact="File System Task;Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <FileSystemData
+          TaskOperationType="RenameFile"
+          TaskOverwriteDestFile="True"
+          TaskSourcePath="{53550CDB-BC6B-4BE2-92E9-36B455FA370F}"
+          TaskDestinationPath="User::TodayFileName"
+          TaskIsDestinationVariable="True" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{BBCD6B5C-8022-4C2E-9588-17303AFD797C}"
+      DTS:From="Package\Extract chipDevices"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Rename TempSnapshot" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{39BFC5E0-D937-4F05-9382-D2E995472AAA}"
+      DTS:From="Package\Rename TempSnapshot"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Delete TempSnapshot" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="169.6,41.6"
+          Id="Package\Extract chipDevices"
+          TopLeft="64.1666631607547,51.1333329777589" />
+        <NodeLayout
+          Size="191.2,41.6"
+          Id="Package\Rename TempSnapshot"
+          TopLeft="48.3333306925163,181.133332073755" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="146.449996926636,92.7333329777589">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,88.399999095996"
+              Start="0,0"
+              End="0,80.899999095996">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,80.899999095996" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="181.6,41.6"
+          Id="Package\Delete TempSnapshot"
+          TopLeft="53.0000006829698,291.699998427034" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="143.866665687743,222.733332073755">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,68.9666663532788"
+              Start="0,0"
+              End="0,61.4666663532788">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,61.4666663532788" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Extract chipDevices">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="139.2,41.6"
+          Id="Package\Extract chipDevices\SRC chipdev"
+          TopLeft="117.499993580083,51.1333329777585" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Extract chipDevices\Flat File Destination"
+          TopLeft="106.333327824043,167.566665539675" />
+        <EdgeLayout
+          Id="Package\Extract chipDevices.Paths[OLE DB Source Output]"
+          TopLeft="189.316660702063,92.7333329777585">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,74.8333325619168"
+              Start="0,0"
+              End="0,67.3333325619168">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,67.3333325619168" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract chipDevices\SRC chipdev">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
