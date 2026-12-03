@@ -1,0 +1,21 @@
+@let s = inv.stats();
+<div class="cards">
+  <div class="card"><b>{{ s.total }}</b><span>Total computers</span></div>
+  <div class="card"><b>{{ s.needsTag }}</b><span>Need a tag</span></div>
+  <div class="card"><b>{{ s.pastReplacement }}</b><span>Past replacement year</span></div>
+</div>
+
+<div class="cards">
+  <table>
+    <tr><th colspan="2">By status</th></tr>
+    @for (e of s.byStatus; track e[0]) { <tr><td>{{ e[0] }}</td><td>{{ e[1] }}</td></tr> }
+  </table>
+  <table>
+    <tr><th colspan="2">By room</th></tr>
+    @for (e of s.byRoom; track e[0]) { <tr><td>{{ e[0] }}</td><td>{{ e[1] }}</td></tr> }
+  </table>
+  <table>
+    <tr><th colspan="2">By department</th></tr>
+    @for (e of s.byDept; track e[0]) { <tr><td>{{ e[0] }}</td><td>{{ e[1] }}</td></tr> }
+  </table>
+</div>

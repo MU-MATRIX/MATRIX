@@ -1,0 +1,53 @@
+<div class="bar">
+    <input placeholder="Search serial, tag, name, model, user, room…" [ngModel]="q()" (ngModelChange)="q.set($event)">
+    <select [ngModel]="roomFilter()" (ngModelChange)="roomFilter.set($event)">
+      <option value="">All rooms</option>@for (r of rooms; track r) {<option>{{r}}</option>}
+    </select>
+    <select [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event)">
+      <option value="">All statuses</option>@for (s of statuses; track s) {<option>{{s}}</option>}
+    </select>
+    <button (click)="inv.exportCsv(rows())">Export CSV</button>
+    @if (isAdmin()) { <button (click)="newAsset()">+ Add computer</button> }
+  </div>
+  
+  <table>
+    <tr><th>Serial</th><th>Tag</th><th>Name</th><th>Type</th><th>Room</th>
+        @if (isAdmin()) {<th>Assigned user</th>}<th>Status</th><th>Flags</th><th></th></tr>
+    @for (a of rows(); track a.id) {
+      <tr>
+        <td>{{a.serial}}</td><td>{{a.assetTag}}</td><td>{{a.name}}</td><td>{{a.type}}</td><td>{{a.room}}</td>
+        @if (isAdmin()) {<td>{{a.assignedUser}}</td>}
+        <td>{{a.status}}</td>
+        <td>
+          @if (!a.assetTag) {<span class="badge warn">needs tag</span>}
+          @if (a.replacementFY && a.replacementFY < fy) {<span class="badge bad">past replacement</span>}
+        </td>
+        <td>@if (isAdmin()) {<button (click)="edit(a)">Edit</button> <button (click)="inv.remove(a.id)">Retire</button>}</td>
+      </tr>
+    }
+  </table>
+  
+  @if (editing(); as e) {
+    <div class="panel">
+      <h3>{{ e.id ? 'Edit' : 'New' }} computer</h3>
+      @if (error()) {<p class="err">{{error()}}</p>}
+      <label>Serial <input [(ngModel)]="e.serial"></label>
+      <label>Asset tag <input [(ngModel)]="e.assetTag"></label>
+      <label>Name <input [(ngModel)]="e.name"></label>
+      <label>Type <select [(ngModel)]="e.type"><option>Desktop</option><option>Laptop</option></select></label>
+      <label>Model <input [(ngModel)]="e.model"></label>
+      <label>Room <select [(ngModel)]="e.room">@for (r of rooms; track r) {<option>{{r}}</option>}</select></label>
+      <label>Assigned user <input [(ngModel)]="e.assignedUser"></label>
+      <label>Custodian <input [(ngModel)]="e.custodian"></label>
+      <label>Department <input [(ngModel)]="e.department"></label>
+      <label>Status <select [(ngModel)]="e.status">@for (s of statuses; track s) {<option>{{s}}</option>}</select></label>
+      <label>Replacement FY <input type="number" [(ngModel)]="e.replacementFY"></label>
+      <label>Notes <textarea [(ngModel)]="e.notes"></textarea></label>
+      <button (click)="save()">Save</button> <button (click)="editing.set(null)">Cancel</button>
+  
+      @if (e.id) {
+        <h4>History</h4>
+        <ul>@for (h of inv.historyFor(e.id); track h.ts) {<li>{{h.ts}} · {{h.user}} · {{h.action}}</li>}</ul>
+      }
+    </div>
+  }

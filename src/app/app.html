@@ -1,0 +1,24 @@
+<header class="top">
+  <h1>CIPHER <small>Cudahy Hall inventory</small></h1>
+  <nav>
+    <button [class.active]="tab() === 'assets'" (click)="tab.set('assets')">Assets</button>
+    <button [class.active]="tab() === 'dashboard'" (click)="tab.set('dashboard')">Dashboard</button>
+    @if (inv.role() === 'Administrator') {
+      <button [class.active]="tab() === 'log'" (click)="tab.set('log')">Audit log</button>
+    }
+  </nav>
+  <label>
+    Signed in as
+    <select [ngModel]="inv.role()" (ngModelChange)="inv.role.set($event); tab.set('assets')">
+      @for (r of roles; track r) { <option>{{ r }}</option> }
+    </select>
+  </label>
+</header>
+
+<main>
+  @switch (tab()) {
+    @case ('assets') { <app-asset-list /> }
+    @case ('dashboard') { <app-dashboard /> }
+    @case ('log') { <app-audit-log /> }
+  }
+</main>
