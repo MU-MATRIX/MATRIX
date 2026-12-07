@@ -1,0 +1,148 @@
+<header class="top">
+  <div class="brand"><span class="logo">CIPHER</span><span class="sub">Cudahy Hall (demo)</span></div>
+  @if (chip.user(); as u) {
+    <div class="who">
+      <span>{{ u.email }} @if (chip.role()) { <b class="pill">{{ chip.role() }}</b> }</span>
+      <button class="ghost" (click)="chip.signOut()">Sign out</button>
+    </div>
+  }
+</header>
+
+<main>
+@if (!chip.user()) {
+  <section class="card narrow">
+    <h2>Sign in</h2>
+    <form (ngSubmit)="doSignIn()">
+      <label>Email <input name="email" type="email" [(ngModel)]="email" required autocomplete="username"></label>
+      <label>Password <input name="password" type="password" [(ngModel)]="password" required autocomplete="current-password"></label>
+      <button class="primary" type="submit">Sign in</button>
+      @if (signInError()) { <p class="err">{{ signInError() }}</p> }
+    </form>
+    <p class="muted">Demo accounts (click to fill in):</p>
+    <div class="chips">
+      @for (a of accounts; track a.email) {
+        <button type="button" class="ghost" (click)="fill(a.email, a.password)">{{ a.role }}</button>
+      }
+    </div>
+  </section>
+} @else {
+  <section class="stats">
+    <div class="stat"><span class="n">{{ chip.stats().total }}</span><span>Assets</span></div>
+    <div class="stat"><span class="n">{{ chip.stats().byStatus['In Use'] || 0 }}</span><span>In use</span></div>
+    <div class="stat warn"><span class="n">{{ chip.stats().needsTag }}</span><span>Need a tag</span></div>
+    <div class="stat warn"><span class="n">{{ chip.stats().pastReplacement }}</span><span>Due for replacement (FY{{ fy }} or earlier)</span></div>
+    <div class="stat warn"><span class="n">{{ chip.stats().unknownLocation }}</span><span>Unknown location</span></div>
+  </section>
+
+  <section class="card">
+    <div class="bar">
+      <h2>Assets</h2>
+      <input class="grow" placeholder="Search serial, tag, name, model, user, room..." [ngModel]="search()" (ngModelChange)="search.set($event)">
+      <select [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event)">
+        <option value="">All statuses</option>
+        @for (s of statuses; track s) { <option>{{ s }}</option> }
+      </select>
+      <button class="ghost" (click)="exportCsv()">Export CSV</button>
+      @if (chip.canEdit()) {
+        <label class="file ghost">Import CSV<input type="file" accept=".csv,text/csv" (change)="pickFile($event)" hidden></label>
+      }
+      @if (chip.isAdmin()) {
+        @if (chip.assets().length === 0) { <button class="ghost" (click)="seed()">Load sample data</button> }
+        @else { <button class="ghost" (click)="reset()">{{ confirmReset() ? 'Click again to clear all' : 'Clear demo data' }}</button> }
+      }
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Serial</th><th>Tag</th><th>Name</th><th>Type</th><th>Location</th><th>Status</th><th>Assigned to</th><th>Category</th><th>Replace by</th></tr></thead>
+        <tbody>
+          @for (a of filtered(); track a.serial) {
+            <tr>
+              <td class="mono">{{ a.serial }}</td>
+              <td>@if (a.tag) { {{ a.tag }} } @else { <span class="badge warn">needs tag</span> }</td>
+              <td>{{ a.name }}</td>
+              <td>{{ a.type }}</td>
+              <td>
+                @if (chip.canEdit()) {
+                  <select [ngModel]="a.location" (ngModelChange)="change(a, 'location', $event)">
+                    @for (l of locations; track l) { <option>{{ l }}</option> }
+                  </select>
+                } @else { {{ a.location }} }
+              </td>
+              <td>
+                @if (chip.canEdit()) {
+                  <select [ngModel]="a.status" (ngModelChange)="change(a, 'status', $event)">
+                    @for (s of statuses; track s) { <option>{{ s }}</option> }
+                  </select>
+                } @else { {{ a.status }} }
+              </td>
+              <td>{{ shownUser(a) }}</td>
+              <td>{{ a.category }}</td>
+              <td>{{ a.replacementYear ?? '-' }} @if (isDue(a)) { <span class="badge warn">past due</span> }</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="9" class="muted">No assets match.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  @if (preview(); as p) {
+    <section class="card">
+      <h2>Import preview <span class="muted">{{ importName() }}</span></h2>
+      <p>{{ p.created }} new, {{ p.updated }} changed, {{ p.unchanged }} unchanged, {{ p.errors.length }} error(s). Nothing is saved until you apply.</p>
+      @if (p.errors.length) {
+        <ul class="err">@for (e of p.errors; track e) { <li>{{ e }}</li> }</ul>
+      }
+      <div class="actions">
+        <button class="primary" [disabled]="p.errors.length > 0" (click)="applyImport()">Apply import</button>
+        <button class="ghost" (click)="preview.set(null)">Cancel</button>
+      </div>
+    </section>
+  }
+
+  @if (chip.canEdit()) {
+    <section class="card">
+      <h2>Add an asset</h2>
+      <form class="grid" (ngSubmit)="add()">
+        <label>Serial (text) <input name="serial" [(ngModel)]="form.serial" required></label>
+        <label>Asset tag (optional) <input name="tag" [(ngModel)]="form.tag"></label>
+        <label>Display name <input name="name" [(ngModel)]="form.name"></label>
+        <label>Type <select name="type" [(ngModel)]="form.type">@for (t of types; track t) { <option>{{ t }}</option> }</select></label>
+        <label>Location <select name="loc" [(ngModel)]="form.location">@for (l of locations; track l) { <option>{{ l }}</option> }</select></label>
+        <label>Assigned to <input name="user" [(ngModel)]="form.assignedUser" placeholder="Name, Students, Shared or Vacant"></label>
+        <label>Department <input name="dept" [(ngModel)]="form.department"></label>
+        <label>Category <select name="cat" [(ngModel)]="form.category">@for (c of categories; track c) { <option>{{ c }}</option> }</select></label>
+        <label>Replacement FY <input name="fy" type="number" [(ngModel)]="form.replacementYear"></label>
+        <div class="actions"><button class="primary" type="submit">Add asset</button>
+          @if (formMsg()) { <span class="err">{{ formMsg() }}</span> }</div>
+      </form>
+    </section>
+  }
+
+  <section class="card">
+    <h2>Audit log <span class="muted">(latest 50, add-only)</span></h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Asset</th><th>Before</th><th>After</th></tr></thead>
+        <tbody>
+          @for (e of chip.log(); track e.id) {
+            <tr>
+              <td>{{ e.at | date: 'MMM d, h:mm:ss a' }}</td>
+              <td>{{ e.user }}</td>
+              <td><span class="badge">{{ e.action }}</span></td>
+              <td class="mono">{{ e.assetId }}</td>
+              <td class="small">{{ e.before ? summary(e.before) : '-' }}</td>
+              <td class="small">{{ e.before ? summary(e.after) : 'new record' }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="6" class="muted">Nothing logged yet.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+}
+</main>
+
+@if (toast()) { <div class="toast">{{ toast() }}</div> }
