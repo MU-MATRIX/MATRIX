@@ -11,20 +11,27 @@
   </div>
   
   <table>
-    <tr><th>Serial</th><th>Tag</th><th>Name</th><th>Type</th><th>Room</th>
-        @if (isAdmin()) {<th>Assigned user</th>}<th>Status</th><th>Flags</th><th></th></tr>
-    @for (a of rows(); track a.id) {
+    <thead>
       <tr>
-        <td>{{a.serial}}</td><td>{{a.assetTag}}</td><td>{{a.name}}</td><td>{{a.type}}</td><td>{{a.room}}</td>
-        @if (isAdmin()) {<td>{{a.assignedUser}}</td>}
-        <td>{{a.status}}</td>
-        <td>
-          @if (!a.assetTag) {<span class="badge warn">needs tag</span>}
-          @if (a.replacementFY && a.replacementFY < fy) {<span class="badge bad">past replacement</span>}
-        </td>
-        <td>@if (isAdmin()) {<button (click)="edit(a)">Edit</button> <button (click)="inv.remove(a.id)">Retire</button>}</td>
+        <th>Serial</th><th>Tag</th><th>Name</th><th>Type</th><th>Room</th>
+        @if (isAdmin()) {<th>Assigned user</th>}
+        <th>Status</th><th>Flags</th><th></th>
       </tr>
-    }
+    </thead>
+    <tbody>
+      @for (a of rows(); track a.id) {
+        <tr>
+          <td>{{a.serial}}</td><td>{{a.assetTag}}</td><td>{{a.name}}</td><td>{{a.type}}</td><td>{{a.room}}</td>
+          @if (isAdmin()) {<td>{{a.assignedUser}}</td>}
+          <td>{{a.status}}</td>
+          <td>
+            @if (!a.assetTag) {<span class="badge warn">needs tag</span>}
+            @if (a.replacementFY && a.replacementFY < fy) {<span class="badge bad">past replacement</span>}
+          </td>
+          <td>@if (isAdmin()) {<button (click)="edit(a)">Edit</button> <button (click)="inv.remove(a.id)">Retire</button>}</td>
+        </tr>
+      }
+    </tbody>
   </table>
   
   @if (editing(); as e) {

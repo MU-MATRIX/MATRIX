@@ -7,15 +7,35 @@
 
 <div class="cards">
   <table>
-    <tr><th colspan="2">By status</th></tr>
-    @for (e of s.byStatus; track e[0]) { <tr><td>{{ e[0] }}</td><td>{{ e[1] }}</td></tr> }
+    <thead>
+      <tr><th colspan="2">By status</th></tr>
+    </thead>
+    <tbody>
+      @for (e of s.byStatus; track e[0]) {
+        <tr><td>{{ e[0] }}</td><td>{{ e[1] }}</td></tr>
+      }
+    </tbody>
   </table>
+
   <table>
-    <tr><th colspan="2">By room</th></tr>
-    @for (e of s.byRoom; track e[0]) { <tr><td>{{ e[0] }}</td><td>{{ e[1] }}</td></tr> }
+    <thead>
+      <tr><th colspan="2">By room</th></tr>
+    </thead>
+    <tbody>
+      @for (e of s.byRoom; track e[0]) {
+        <tr><td>{{ e[0] }}</td><td>{{ e[1] }}</td></tr>
+      }
+    </tbody>
   </table>
+
   <table>
-    <tr><th colspan="2">By department</th></tr>
-    @for (e of s.byDept; track e[0]) { <tr><td>{{ e[0] }}</td><td>{{ e[1] }}</td></tr> }
+    <thead>
+      <tr><th colspan="2">By department</th></tr>
+    </thead>
+    <tbody>
+      @for (e of s.byDept; track e[0]) {
+        <tr><td>{{ e[0] }}</td><td>{{ e[1] }}</td></tr>
+      }
+    </tbody>
   </table>
 </div>

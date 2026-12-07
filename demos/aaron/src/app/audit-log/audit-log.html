@@ -3,13 +3,17 @@
   <p>No changes recorded yet.</p>
 } @else {
   <table>
-    <tr><th>Time</th><th>User</th><th>Action</th><th>Asset</th><th>Before</th><th>After</th></tr>
-    @for (e of inv.log(); track e.ts + e.assetId + e.action) {
-      <tr>
-        <td>{{ e.ts }}</td><td>{{ e.user }}</td><td>{{ e.action }}</td><td>{{ e.assetId }}</td>
-        <td><code>{{ e.before | json }}</code></td>
-        <td><code>{{ e.after | json }}</code></td>
-      </tr>
-    }
+    <thead>
+      <tr><th>Time</th><th>User</th><th>Action</th><th>Asset</th><th>Before</th><th>After</th></tr>
+    </thead>
+    <tbody>
+      @for (e of inv.log(); track e.ts + e.assetId + e.action) {
+        <tr>
+          <td>{{ e.ts }}</td><td>{{ e.user }}</td><td>{{ e.action }}</td><td>{{ e.assetId }}</td>
+          <td><code>{{ e.before | json }}</code></td>
+          <td><code>{{ e.after | json }}</code></td>
+        </tr>
+      }
+    </tbody>
   </table>
 }
