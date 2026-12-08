@@ -1,0 +1,65 @@
+@if (store.user()) {
+  <div class="min-h-screen lg:grid lg:grid-cols-[15rem_1fr]">
+    <!-- Sidebar -->
+    <aside
+      class="no-print fixed inset-y-0 left-0 z-40 w-60 -translate-x-full border-r border-line bg-surface transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0"
+      [class.translate-x-0]="menuOpen()"
+    >
+      <div class="flex h-16 items-center gap-3 border-b border-line px-5">
+        <div class="grid size-8 place-items-center rounded-lg bg-accent font-mono text-sm font-bold text-accent-ink">{{ app.logo }}</div>
+        <div class="min-w-0">
+          <div class="font-semibold leading-tight tracking-wide">{{ app.name }}</div>
+          <div class="truncate text-[11px] text-muted">{{ app.tagline }}</div>
+        </div>
+      </div>
+      <nav class="space-y-1 p-3" aria-label="Main">
+        @for (item of nav(); track item.path) {
+          <a [routerLink]="item.path" routerLinkActive="active" class="nav-link" (click)="menuOpen.set(false)">
+            <svg class="size-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path [attr.d]="item.icon" />
+            </svg>
+            {{ item.label }}
+          </a>
+        }
+      </nav>
+      <div class="absolute inset-x-0 bottom-0 border-t border-line p-4 text-xs text-muted">
+        Demo build · data stored in this browser only
+      </div>
+    </aside>
+
+    @if (menuOpen()) {
+      <button class="fixed inset-0 z-30 bg-black/60 lg:hidden" aria-label="Close menu" (click)="menuOpen.set(false)"></button>
+    }
+
+    <!-- Main -->
+    <div class="min-w-0">
+      <header class="no-print sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-line bg-base/80 px-4 backdrop-blur sm:px-6">
+        <button class="btn btn-ghost lg:hidden" aria-label="Open menu" (click)="menuOpen.set(true)">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+        <label class="flex items-center gap-2">
+          <span class="sr-only">Building</span>
+          <svg class="size-4 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 21V5l8-3 8 3v16M4 21h16M9 21v-4h6v4M8 8h.01M12 8h.01M16 8h.01M8 12h.01M12 12h.01M16 12h.01" /></svg>
+          <select class="input w-auto py-1.5 pr-8 font-medium" [ngModel]="store.activeBuilding()" (ngModelChange)="store.setActiveBuilding($event)">
+            <option value="">All buildings</option>
+            @for (b of store.refs().buildings; track b.id) { <option [value]="b.id">{{ b.name }}</option> }
+          </select>
+        </label>
+        <div class="hidden text-sm text-muted md:block">Fiscal year <span class="font-mono text-fg">FY{{ store.currentFY }}</span></div>
+        <div class="ml-auto flex items-center gap-3">
+          <div class="hidden text-right sm:block">
+            <div class="text-sm font-medium leading-tight">{{ store.user()!.name }}</div>
+            <div class="text-xs text-muted">{{ roleLabel() }}</div>
+          </div>
+          <div class="grid size-9 place-items-center rounded-full border border-line bg-raised text-xs font-semibold">{{ initials() }}</div>
+          <button class="btn btn-sm" (click)="signOut()">Switch user</button>
+        </div>
+      </header>
+      <main class="mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
+        <router-outlet />
+      </main>
+    </div>
+  </div>
+} @else {
+  <router-outlet />
+}

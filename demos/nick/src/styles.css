@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+
+/* ----------------------------------------------------------------------------
+   MATRIX dark theme
+   Deep navy-slate surfaces with a warm gold accent (a nod to Marquette blue
+   and gold). Change the values below to re-theme the whole app.
+---------------------------------------------------------------------------- */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-base: #0a0e16; /* page background */
+  --color-surface: #111723; /* cards, sidebar */
+  --color-raised: #182031; /* inputs, hover rows */
+  --color-line: #232d40; /* borders */
+  --color-muted: #8b97ad; /* secondary text */
+  --color-fg: #e6eaf2; /* primary text */
+
+  --color-accent: #f2c14e; /* gold */
+  --color-accent-strong: #ffd56b;
+  --color-accent-ink: #1a1405; /* text on gold */
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-base text-fg font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-accent/30;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-surface;
+  }
+  .card-pad {
+    @apply p-5;
+  }
+  .h-page {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+  .h-card {
+    @apply text-sm font-semibold uppercase tracking-wider text-muted;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-raised px-3.5 py-2 text-sm font-medium text-fg transition hover:border-muted/50 hover:bg-line disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply border-accent bg-accent text-accent-ink hover:border-accent-strong hover:bg-accent-strong;
+  }
+  .btn-danger {
+    @apply border-red-500/40 bg-red-500/10 text-red-300 hover:bg-red-500/20;
+  }
+  .btn-ghost {
+    @apply border-transparent bg-transparent hover:bg-raised;
+  }
+  .btn-sm {
+    @apply px-2.5 py-1 text-xs;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-medium text-muted;
+  }
+  .input {
+    @apply w-full rounded-lg border border-line bg-raised px-3 py-2 text-sm text-fg placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25;
+  }
+  .input.invalid {
+    @apply border-red-400 focus:ring-red-400/25;
+  }
+  .field-error {
+    @apply mt-1 text-xs text-red-300;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium;
+  }
+
+  .table {
+    @apply w-full text-left text-sm;
+  }
+  .table thead th {
+    @apply sticky top-0 z-10 border-b border-line bg-surface px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-muted;
+  }
+  .table tbody td {
+    @apply border-b border-line/60 px-3 py-2.5 align-middle;
+  }
+  .table tbody tr {
+    @apply transition-colors hover:bg-raised/60;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted transition hover:bg-raised hover:text-fg;
+  }
+  .nav-link.active {
+    @apply bg-accent/10 text-accent;
+  }
+}
+
+/* Print = "Save as PDF" for reports (FR-28) */
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .card {
+    border-color: #ccc !important;
+    background: #fff !important;
+  }
+  .table thead th {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
