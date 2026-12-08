@@ -1,1 +1,4 @@
-/* You can add global styles to this file, and also import other style files */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f8; color: #1c2430; }
+button, input, select, textarea { font: inherit; padding: .5rem .75rem; border: 1px solid #c8d0da; border-radius: 6px; background: #fff; color: inherit; }
+button { cursor: pointer; }
