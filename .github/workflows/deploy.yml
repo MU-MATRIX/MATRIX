@@ -21,19 +21,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build every demo
-        run: |
-          mkdir -p site
-          for d in demos/*/; do
-            name=$(basename "$d")
-            if [ -f "$d/package.json" ]; then
-              (cd "$d" && npm ci && npx ng build --base-href "/MATRIX/$name/")
-              mkdir -p "site/$name"
-              cp -r "$d"/dist/*/browser/. "site/$name/"
-            fi
-          done    
-      - name: Add landing page
-        run: cp landing/index.html site/index.html
+          cache: npm
+          cache-dependency-path: demos/*/package-lock.json
+      - name: Build demos
+        run: bash scripts/build-demos.sh
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
