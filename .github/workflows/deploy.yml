@@ -31,14 +31,9 @@ jobs:
               mkdir -p "site/$name"
               cp -r "$d"/dist/*/browser/. "site/$name/"
             fi
-          done
+          done    
       - name: Add landing page
-        run: |
-          {
-            echo '<!doctype html><meta charset="utf-8"><title>MATRIX demos</title><h1>MATRIX demos</h1><ul>'
-            for d in site/*/; do n=$(basename "$d"); echo "<li><a href=\"$n/\">$n</a></li>"; done
-            echo '</ul>'
-          } > site/index.html
+        run: cp landing/index.html site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
